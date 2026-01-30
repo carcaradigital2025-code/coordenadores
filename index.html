@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Coordenadores</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ee5a24;
+            box-shadow: 0 0 0 2px rgba(238, 90, 36, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .data-section {
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        h2 {
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .secondary-btn {
+            background: #6c757d;
+        }
+        
+        .sync-btn {
+            background: #28a745;
+        }
+        
+        .import-btn {
+            background: #17a2b8;
+        }
+        
+        .export-btn {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .config-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ee5a24;
+            display: none;
+        }
+        
+        .config-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .config-input input {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .debug-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 12px;
+            display: none;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .toggle-config {
+            background: #17a2b8;
+            margin-bottom: 15px;
+            width: auto;
+            padding: 10px 20px;
+        }
+        
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f8f9fa;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .status-synced {
+            background: #28a745;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+        }
+        
+        .status-error {
+            background: #dc3545;
+        }
+        
+        .email-section {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .email-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .email-checkbox {
+            width: auto;
+            margin-right: 5px;
+        }
+        
+        .link-section {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ee5a24;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .form-container, .data-section {
+                padding: 20px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .config-input {
+                flex-direction: column;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cadastro de Coordenadores</h1>
+            <p class="subtitle">Cadastre coordenadores de equipes para competições</p>
+        </header>
+        
+        <div class="form-container">
+            <button id="toggleConfig" class="toggle-config">⚙️ Configurações Avançadas</button>
+            
+            <div class="config-section" id="configSection">
+                <h3>🔧 Configuração do Google Sheets</h3>
+                <p>Cole a URL do seu Web App do Google Apps Script:</p>
+                <div class="config-input">
+                    <input type="text" id="scriptURL" placeholder="https://script.google.com/macros/s/.../exec">
+                    <button id="testConnection" class="secondary-btn">Testar Conexão</button>
+                </div>
+                <div id="connectionStatus" style="margin-top: 10px; font-size: 14px;"></div>
+                <div id="debugInfo" class="debug-info"></div>
+                
+                <div class="sync-status">
+                    <span class="status-indicator" id="syncStatusIndicator"></span>
+                    <span id="syncStatusText">Status da sincronização</span>
+                </div>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="nomeCompleto">Nome Completo do Coordenador *</label>
+                    <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail do Coordenador *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nomeEquipe">Nome da Equipe *</label>
+                    <input type="text" id="nomeEquipe" name="nomeEquipe" placeholder="Digite o nome da equipe" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="faixaEtaria">Faixa Etária da Equipe *</label>
+                        <input type="text" id="faixaEtaria" name="faixaEtaria" placeholder="Ex: 15-17 anos" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sexoEquipe">Sexo da Equipe *</label>
+                        <select id="sexoEquipe" name="sexoEquipe" required>
+                            <option value="">Selecione</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Feminino">Feminino</option>
+                            <option value="Misto">Misto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="link-section">
+                    <div class="form-group">
+                        <label for="linkAtletas">🔗 Link para Cadastro dos Atletas *</label>
+                        <input type="url" id="linkAtletas" name="linkAtletas" placeholder="https://forms.google.com/... ou outro link" required>
+                    </div>
+                    <p style="font-size: 14px; color: #666; margin: 5px 0 0 0;">
+                        Este link será enviado por email para o coordenador cadastrar os atletas da equipe.
+                    </p>
+                </div>
+                
+                <div class="email-section">
+                    <div class="email-controls">
+                        <input type="checkbox" id="sendEmail" class="email-checkbox" checked>
+                        <label for="sendEmail" style="font-weight: normal;">
+                            📧 Enviar email para o coordenador com o link de cadastro dos atletas
+                        </label>
+                    </div>
+                    <p style="font-size: 14px; color: #666; margin: 5px 0 0 0;">
+                        O coordenador receberá um email com o link para cadastrar os atletas da equipe.
+                    </p>
+                </div>
+                
+                <button type="submit">📝 Cadastrar Coordenador</button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+        
+        <div class="data-section">
+            <h2>📊 Coordenadores Cadastrados</h2>
+            
+            <div class="stats" id="statsContainer">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="syncedCount">0</div>
+                    <div class="stat-label">Sincronizados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="equipesCount">0</div>
+                    <div class="stat-label">Equipes</div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="loadLocalData" class="secondary-btn">🔄 Carregar Dados</button>
+                <button id="syncToSheets" class="sync-btn">⬆️ Sincronizar para Planilha</button>
+                <button id="syncFromSheets" class="import-btn">⬇️ Sincronizar da Planilha</button>
+                <button id="clearLocalData" class="secondary-btn">🗑️ Limpar Dados</button>
+                <button id="exportData" class="export-btn">📤 Exportar JSON</button>
+            </div>
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Coordenador</th>
+                        <th>Email</th>
+                        <th>Equipe</th>
+                        <th>Faixa Etária</th>
+                        <th>Sexo</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center;">Nenhum coordenador cadastrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const registrationForm = document.getElementById('registrationForm');
+        const nomeCompletoInput = document.getElementById('nomeCompleto');
+        const emailInput = document.getElementById('email');
+        const nomeEquipeInput = document.getElementById('nomeEquipe');
+        const faixaEtariaInput = document.getElementById('faixaEtaria');
+        const sexoEquipeSelect = document.getElementById('sexoEquipe');
+        const linkAtletasInput = document.getElementById('linkAtletas');
+        const messageDiv = document.getElementById('message');
+        const tableBody = document.getElementById('tableBody');
+        const loadLocalDataBtn = document.getElementById('loadLocalData');
+        const clearLocalDataBtn = document.getElementById('clearLocalData');
+        const exportDataBtn = document.getElementById('exportData');
+        const syncToSheetsBtn = document.getElementById('syncToSheets');
+        const syncFromSheetsBtn = document.getElementById('syncFromSheets');
+        const scriptURLInput = document.getElementById('scriptURL');
+        const testConnectionBtn = document.getElementById('testConnection');
+        const connectionStatus = document.getElementById('connectionStatus');
+        const debugInfo = document.getElementById('debugInfo');
+        const toggleConfigBtn = document.getElementById('toggleConfig');
+        const configSection = document.getElementById('configSection');
+        const syncStatusIndicator = document.getElementById('syncStatusIndicator');
+        const syncStatusText = document.getElementById('syncStatusText');
+        const sendEmailCheckbox = document.getElementById('sendEmail');
+        const totalCountElement = document.getElementById('totalCount');
+        const syncedCountElement = document.getElementById('syncedCount');
+        const pendingCountElement = document.getElementById('pendingCount');
+        const equipesCountElement = document.getElementById('equipesCount');
+
+        // URL padrão do Web App
+        let scriptURL = '';
+        let lastSyncTimestamp = localStorage.getItem('lastSyncTimestampCoordenadores') || 0;
+
+        // Carregar URL salva
+        const savedURL = localStorage.getItem('googleScriptURLCoordenadores');
+        if (savedURL) {
+            scriptURLInput.value = savedURL;
+            scriptURL = savedURL;
+            updateSyncStatus('pending', 'Configure a sincronização');
+        }
+
+        // Atualizar status da sincronização
+        function updateSyncStatus(status, message) {
+            syncStatusIndicator.className = 'status-indicator';
+            switch(status) {
+                case 'synced':
+                    syncStatusIndicator.classList.add('status-synced');
+                    syncStatusText.textContent = `✅ ${message}`;
+                    break;
+                case 'pending':
+                    syncStatusIndicator.classList.add('status-pending');
+                    syncStatusText.textContent = `🔄 ${message}`;
+                    break;
+                case 'error':
+                    syncStatusIndicator.classList.add('status-error');
+                    syncStatusText.textContent = `❌ ${message}`;
+                    break;
+            }
+        }
+
+        // Mostrar/ocultar configurações
+        toggleConfigBtn.addEventListener('click', function() {
+            if (configSection.style.display === 'block') {
+                configSection.style.display = 'none';
+                toggleConfigBtn.textContent = '⚙️ Configurações Avançadas';
+            } else {
+                configSection.style.display = 'block';
+                toggleConfigBtn.textContent = '⬆️ Ocultar Configurações';
+            }
+        });
+
+        // Testar conexão GET
+        testConnectionBtn.addEventListener('click', async function() {
+            const url = scriptURLInput.value.trim();
+            if (!url) {
+                connectionStatus.innerHTML = '<span style="color: #dc3545;">❌ Por favor, cole a URL do Web App</span>';
+                return;
+            }
+
+            connectionStatus.innerHTML = '<span style="color: #6c757d;">🔄 Testando conexão...</span>';
+            debugInfo.style.display = 'none';
+            
+            try {
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.status === 'online' || result.message) {
+                    scriptURL = url;
+                    localStorage.setItem('googleScriptURLCoordenadores', url);
+                    connectionStatus.innerHTML = '<span style="color: #28a745;">✅ Conexão estabelecida com sucesso!</span>';
+                    updateSyncStatus('pending', 'Pronto para sincronizar');
+                    debugInfo.innerHTML = `Resposta: ${JSON.stringify(result, null, 2)}`;
+                    debugInfo.style.display = 'block';
+                } else {
+                    throw new Error('Resposta inesperada');
+                }
+            } catch (error) {
+                connectionStatus.innerHTML = '<span style="color: #dc3545;">❌ Erro na conexão. Verifique a URL.</span>';
+                updateSyncStatus('error', 'Erro na conexão');
+                debugInfo.innerHTML = `Erro: ${error.message}`;
+                debugInfo.style.display = 'block';
+            }
+        });
+
+        // Envio do formulário
+        registrationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Obter valores do formulário
+            const nomeCompleto = nomeCompletoInput.value.trim();
+            const email = emailInput.value.trim();
+            const nomeEquipe = nomeEquipeInput.value.trim();
+            const faixaEtaria = faixaEtariaInput.value.trim();
+            const sexoEquipe = sexoEquipeSelect.value;
+            const linkAtletas = linkAtletasInput.value.trim();
+            const sendEmail = sendEmailCheckbox.checked;
+            
+            // Validar campos obrigatórios
+            if (!nomeCompleto || !email || !nomeEquipe || !faixaEtaria || !sexoEquipe || !linkAtletas) {
+                showMessage('❌ Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+            
+            // Validar e-mail
+            if (!isValidEmail(email)) {
+                showMessage('❌ Por favor, insira um e-mail válido.', 'error');
+                return;
+            }
+            
+            // Validar URL
+            if (!isValidURL(linkAtletas)) {
+                showMessage('❌ Por favor, insira um link válido para cadastro dos atletas.', 'error');
+                return;
+            }
+            
+            // Criar objeto com os dados
+            const data = {
+                nomeCompleto,
+                email,
+                nomeEquipe,
+                faixaEtaria,
+                sexoEquipe,
+                linkAtletas,
+                timestamp: new Date().toISOString(),
+                syncStatus: 'pending',
+                sendEmail: sendEmail.toString()
+            };
+            
+            try {
+                // Salvar localmente primeiro
+                saveToLocalStorage(data);
+                
+                // Tentar enviar para Google Sheets se a URL estiver configurada
+                if (scriptURL) {
+                    data.syncStatus = 'syncing';
+                    updateLocalDataSyncStatus(data.timestamp, 'syncing');
+                    
+                    try {
+                        const formData = new FormData();
+                        formData.append('nomeCompleto', data.nomeCompleto);
+                        formData.append('email', data.email);
+                        formData.append('nomeEquipe', data.nomeEquipe);
+                        formData.append('faixaEtaria', data.faixaEtaria);
+                        formData.append('sexoEquipe', data.sexoEquipe);
+                        formData.append('linkAtletas', data.linkAtletas);
+                        formData.append('timestamp', data.timestamp);
+                        formData.append('sendEmail', data.sendEmail);
+                        formData.append('action', 'addData');
+                        
+                        const response = await fetch(scriptURL, { method: 'POST', body: formData });
+                        const result = await response.json();
+                        
+                        if (result.result === 'success') {
+                            data.syncStatus = 'synced';
+                            updateLocalDataSyncStatus(data.timestamp, 'synced');
+                            
+                            if (result.emailSent) {
+                                showMessage('✅ Coordenador cadastrado! Email com link para atletas enviado.', 'success');
+                            } else {
+                                showMessage('✅ Coordenador cadastrado! Dados sincronizados.', 'success');
+                            }
+                            updateSyncStatus('synced', `Sincronizado em ${new Date().toLocaleTimeString()}`);
+                        }
+                    } catch (googleError) {
+                        data.syncStatus = 'error';
+                        updateLocalDataSyncStatus(data.timestamp, 'error');
+                        console.warn('Erro ao enviar para Google Sheets:', googleError);
+                        showMessage('⚠️ Cadastro salvo localmente. Erro na sincronização.', 'warning');
+                    }
+                } else {
+                    showMessage('✅ Coordenador cadastrado localmente.', 'success');
+                }
+                
+                // Limpar formulário (mas manter o link de atletas para facilitar)
+                nomeCompletoInput.value = '';
+                emailInput.value = '';
+                nomeEquipeInput.value = '';
+                faixaEtariaInput.value = '';
+                sexoEquipeSelect.value = '';
+                // Mantém o link de atletas preenchido para próximo cadastro
+                
+                // Atualizar tabela e estatísticas
+                loadLocalData();
+                
+            } catch (error) {
+                showMessage('❌ Erro ao processar cadastro.', 'error');
+                console.error('Erro:', error);
+            }
+        });
+
+        // Sincronizar dados locais para a planilha
+        syncToSheetsBtn.addEventListener('click', async function() {
+            if (!scriptURL) {
+                showMessage('❌ Configure a URL do Google Sheets primeiro.', 'error');
+                return;
+            }
+
+            showMessage('🔄 Sincronizando dados locais para a planilha...', 'success');
+            updateSyncStatus('pending', 'Sincronizando...');
+
+            try {
+                const coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+                const pendingSync = coordenadores.filter(item => item.syncStatus !== 'synced');
+
+                if (pendingSync.length === 0) {
+                    showMessage('✅ Todos os dados já estão sincronizados!', 'success');
+                    updateSyncStatus('synced', 'Todos os dados sincronizados');
+                    return;
+                }
+
+                let successCount = 0;
+                let errorCount = 0;
+
+                for (const data of pendingSync) {
+                    try {
+                        updateLocalDataSyncStatus(data.timestamp, 'syncing');
+                        
+                        const formData = new FormData();
+                        formData.append('nomeCompleto', data.nomeCompleto);
+                        formData.append('email', data.email);
+                        formData.append('nomeEquipe', data.nomeEquipe);
+                        formData.append('faixaEtaria', data.faixaEtaria);
+                        formData.append('sexoEquipe', data.sexoEquipe);
+                        formData.append('linkAtletas', data.linkAtletas);
+                        formData.append('timestamp', data.timestamp);
+                        formData.append('sendEmail', 'false');
+                        formData.append('action', 'addData');
+                        
+                        await fetch(scriptURL, { method: 'POST', body: formData });
+                        updateLocalDataSyncStatus(data.timestamp, 'synced');
+                        successCount++;
+                    } catch (error) {
+                        updateLocalDataSyncStatus(data.timestamp, 'error');
+                        errorCount++;
+                        console.error('Erro ao sincronizar item:', error);
+                    }
+                }
+
+                loadLocalData();
+                
+                if (errorCount === 0) {
+                    showMessage(`✅ Sincronização concluída! ${successCount} itens sincronizados.`, 'success');
+                    updateSyncStatus('synced', `Sincronizado em ${new Date().toLocaleTimeString()}`);
+                } else {
+                    showMessage(`⚠️ Sincronização parcial: ${successCount} sucessos, ${errorCount} erros.`, 'warning');
+                    updateSyncStatus('pending', 'Sincronização parcial');
+                }
+
+            } catch (error) {
+                showMessage('❌ Erro na sincronização.', 'error');
+                updateSyncStatus('error', 'Erro na sincronização');
+                console.error('Erro na sincronização:', error);
+            }
+        });
+
+        // Sincronizar dados da planilha para local
+        syncFromSheetsBtn.addEventListener('click', async function() {
+            if (!scriptURL) {
+                showMessage('❌ Configure a URL do Google Sheets primeiro.', 'error');
+                return;
+            }
+
+            showMessage('🔄 Buscando dados da planilha...', 'success');
+            updateSyncStatus('pending', 'Buscando dados...');
+            syncFromSheetsBtn.disabled = true;
+
+            try {
+                const url = scriptURL + '?action=getData';
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.result === 'success') {
+                    const sheetData = result.data || [];
+                    const localData = JSON.parse(localStorage.getItem('coordenadores')) || [];
+                    
+                    const mergedData = mergeData(localData, sheetData);
+                    
+                    localStorage.setItem('coordenadores', JSON.stringify(mergedData));
+                    lastSyncTimestamp = Date.now();
+                    localStorage.setItem('lastSyncTimestampCoordenadores', lastSyncTimestamp);
+                    
+                    loadLocalData();
+                    showMessage(`✅ Dados sincronizados! ${sheetData.length} coordenadores da planilha.`, 'success');
+                    updateSyncStatus('synced', `Sincronizado em ${new Date().toLocaleTimeString()}`);
+                    
+                } else if (result.status === 'online') {
+                    throw new Error('A API está online, mas a ação getData não foi processada.');
+                } else {
+                    throw new Error(result.message || 'Erro ao buscar dados da planilha');
+                }
+
+            } catch (error) {
+                console.error('Erro detalhado:', error);
+                showMessage(`❌ Erro: ${error.message}`, 'error');
+                updateSyncStatus('error', 'Erro na sincronização');
+            } finally {
+                syncFromSheetsBtn.disabled = false;
+            }
+        });
+
+        // Função para mesclar dados
+        function mergeData(localData, sheetData) {
+            const merged = [...localData];
+            const localTimestamps = new Set(localData.map(item => item.timestamp));
+
+            sheetData.forEach(sheetItem => {
+                if (!localTimestamps.has(sheetItem.timestamp)) {
+                    sheetItem.syncStatus = 'synced';
+                    sheetItem.source = 'sheets';
+                    merged.push(sheetItem);
+                } else {
+                    const existingIndex = merged.findIndex(item => item.timestamp === sheetItem.timestamp);
+                    if (existingIndex !== -1) {
+                        merged[existingIndex].syncStatus = 'synced';
+                        merged[existingIndex].source = 'both';
+                    }
+                }
+            });
+
+            return merged;
+        }
+
+        // Carregar dados locais
+        loadLocalDataBtn.addEventListener('click', loadLocalData);
+
+        // Limpar dados locais
+        clearLocalDataBtn.addEventListener('click', function() {
+            if (confirm('Tem certeza que deseja limpar todos os dados locais?')) {
+                localStorage.removeItem('coordenadores');
+                localStorage.removeItem('lastSyncTimestampCoordenadores');
+                tableBody.innerHTML = '';
+                showMessage('✅ Dados locais foram limpos.', 'success');
+                updateSyncStatus('pending', 'Dados locais limpos');
+                updateStats();
+            }
+        });
+
+        // Exportar dados
+        exportDataBtn.addEventListener('click', function() {
+            const coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+            if (coordenadores.length === 0) {
+                showMessage('❌ Nenhum dado para exportar.', 'error');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(coordenadores, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = 'coordenadores_' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+            
+            showMessage('✅ Dados exportados com sucesso!', 'success');
+        });
+
+        // Função para salvar no localStorage
+        function saveToLocalStorage(data) {
+            let coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+            coordenadores.push(data);
+            localStorage.setItem('coordenadores', JSON.stringify(coordenadores));
+        }
+
+        // Função para atualizar status de sincronização de um item
+        function updateLocalDataSyncStatus(timestamp, status) {
+            let coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+            coordenadores = coordenadores.map(item => {
+                if (item.timestamp === timestamp) {
+                    return { ...item, syncStatus: status };
+                }
+                return item;
+            });
+            localStorage.setItem('coordenadores', JSON.stringify(coordenadores));
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            const coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+            const total = coordenadores.length;
+            const synced = coordenadores.filter(item => item.syncStatus === 'synced').length;
+            const pending = total - synced;
+            const equipes = new Set(coordenadores.map(item => item.nomeEquipe)).size;
+            
+            totalCountElement.textContent = total;
+            syncedCountElement.textContent = synced;
+            pendingCountElement.textContent = pending;
+            equipesCountElement.textContent = equipes;
+        }
+
+        // Função para carregar dados do localStorage
+        function loadLocalData() {
+            const coordenadores = JSON.parse(localStorage.getItem('coordenadores')) || [];
+            tableBody.innerHTML = '';
+            
+            if (coordenadores.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Nenhum coordenador cadastrado.</td></tr>';
+                updateStats();
+                return;
+            }
+            
+            // Ordenar por data (mais recente primeiro)
+            coordenadores.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            coordenadores.forEach(coordenador => {
+                const row = document.createElement('tr');
+                const date = new Date(coordenador.timestamp).toLocaleString('pt-BR');
+                
+                // Ícone de status
+                let statusIcon = '⏳';
+                let statusText = 'Pendente';
+                if (coordenador.syncStatus === 'syncing') {
+                    statusIcon = '🔄';
+                    statusText = 'Sincronizando';
+                } else if (coordenador.syncStatus === 'synced') {
+                    statusIcon = '✅';
+                    statusText = 'Sincronizado';
+                } else if (coordenador.syncStatus === 'error') {
+                    statusIcon = '❌';
+                    statusText = 'Erro';
+                }
+                
+                row.innerHTML = `
+                    <td>${coordenador.nomeCompleto}</td>
+                    <td>${coordenador.email}</td>
+                    <td>${coordenador.nomeEquipe}</td>
+                    <td>${coordenador.faixaEtaria}</td>
+                    <td>${coordenador.sexoEquipe}</td>
+                    <td>${date}</td>
+                    <td title="${statusText}">${statusIcon}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            updateStats();
+            
+            // Atualizar status geral
+            const syncedCount = coordenadores.filter(item => item.syncStatus === 'synced').length;
+            const totalCount = coordenadores.length;
+            
+            if (totalCount === 0) {
+                updateSyncStatus('pending', 'Nenhum dado local');
+            } else if (syncedCount === totalCount) {
+                updateSyncStatus('synced', `Todos os ${totalCount} itens sincronizados`);
+            } else {
+                updateSyncStatus('pending', `${syncedCount}/${totalCount} itens sincronizados`);
+            }
+        }
+
+        // Função para validar e-mail
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Função para validar URL
+        function isValidURL(url) {
+            try {
+                new URL(url);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        // Função para mostrar mensagens
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Inicializar
+        loadLocalData();
+    </script>
+</body>
+</html>
